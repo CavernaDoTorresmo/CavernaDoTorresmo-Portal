@@ -1,12 +1,10 @@
 /* Caverna do Torresmo: "Noite em Leonida" - trilha original criada por síntese Web Audio.
    Nenhuma música, sample ou biblioteca externa. Reprodução inicia somente por clique,
-   respeitando as regras de autoplay dos navegadores. NÃO roda na tela obs.html:
-   nessa tela o áudio deve vir de uma Fonte de Mídia local no OBS. */
+   respeitando as regras de autoplay dos navegadores. */
 (()=>{
   'use strict';
-  if(document.body.classList.contains('obs-body'))return;
   const pathname=location.pathname.toLowerCase();
-  if(!(/\/$|\/index\.html$|\/countdown\.html$/.test(pathname)))return;
+  if(!(/\/$|\/index\.html$/.test(pathname)))return;
   const AC=window.AudioContext||window.webkitAudioContext;
   if(!AC)return;
   const css=document.createElement('style');
