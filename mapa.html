@@ -17,6 +17,7 @@ a{color:var(--cyan)}button,input,select{font:inherit}button{cursor:pointer}butto
 .btn{border-radius:10px;background:linear-gradient(120deg,#c245a8,#613cb8);color:white;border:0;padding:10px 13px;font-weight:900;text-decoration:none;display:inline-flex;align-items:center;gap:7px}.btn.outline{background:#172038;border:1px solid #535c76}.btn:disabled{opacity:.5;cursor:wait}.pop h3{margin:0 0 5px;font-size:18px}.pop p{font-size:12px;margin:6px 0;color:#d1dcf4}.pop img{width:100%;max-height:125px;object-fit:cover;border-radius:8px}.pop .btn{margin-top:7px;font-size:12px}.results{margin:21px 0}.section-head{display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap}.section-head h2{font-size:23px;margin:6px 0}.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(235px,1fr));gap:10px}.card{background:#151c30;border:1px solid var(--line);border-radius:14px;padding:15px}.card h3{margin:5px 0;font-size:16px}.card p{font-size:13px;color:var(--muted)}.card .tiny{font-size:11px;color:var(--pink);text-transform:uppercase;font-weight:900;letter-spacing:1px}.card button{font-size:12px;max-width:100%;text-align:left;white-space:normal}.guide-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:12px;margin:10px 0 24px}.guide{border:1px solid #495471;background:linear-gradient(140deg,#301835,#121d32);padding:18px;border-radius:14px;text-decoration:none;color:white}.guide b{display:block;font-size:16px}.guide small{color:#bfc6d8}.guide:hover{border-color:var(--pink)}
 footer{border-top:1px solid #353652;padding:20px 0 10px;color:#a4afc6;font-size:12px;margin-top:20px}
 @media(max-width:900px){.layout{grid-template-columns:1fr}.side{max-height:none}.cats{grid-template-columns:repeat(auto-fit,minmax(160px,1fr));max-height:180px}.map,.map-panel{height:65vh;min-height:450px}.nav a{padding:6px 7px}}@media(max-width:600px){.brand b{font-size:10px}.brand img{width:35px;height:35px}.bar{align-items:flex-start}.nav{gap:2px;justify-content:flex-end}.nav a{font-size:11px}.map-top{top:9px;right:9px}.map-top button{padding:7px;font-size:10px}.hero .tag{display:none}}
+.featured-guides{margin-top:25px;margin-bottom:28px;padding:20px 18px 4px;border:1px solid #ff62c65b;border-radius:19px;background:linear-gradient(120deg,#331b4380,#10203ea6)}.featured-guides .guide{box-shadow:0 8px 24px #0006}.featured-guides .section-head h2{color:#ffb7e8}@media(max-width:700px){.featured-guides{padding:15px 12px 3px}}
 </style></head><body>
 <header class="bar"><a class="brand" href="index.html"><img src="assets/images/pig-head-logo.png" alt="Porco mascote"><b>CAVERNA DO<br><em>TORRESMO</em></b></a><nav class="nav" aria-label="Navegação"><a href="index.html">Início</a><a class="active" href="mapa.html">🗺️ Atlas</a><a href="macetes.html">🎮 Códigos & Macetes</a><a href="https://www.youtube.com/@cavernadotorresmo" target="_blank" rel="noopener">YouTube</a></nav></header>
 <main class="wrap">
@@ -28,13 +29,14 @@ footer{border-top:1px solid #353652;padding:20px 0 10px;color:#a4afc6;font-size:
 <label>FILTRAR TIPO DE PONTO</label><div class="cats" id="categories"><span class="mini">Carregando categorias...</span></div>
 <p class="mini">⭐ Dica: marque um local como encontrado na ficha do marcador. Seu progresso fica salvo apenas neste navegador.</p></aside>
 <div class="panel map-panel"><div id="map" class="map" aria-label="Mapa interativo de Leonida"></div><div class="map-top"><button id="theme" type="button">☀️ Mapa diurno</button><button id="resetView" type="button">⤢ Ver tudo</button></div><div class="map-info"><span id="mapStatus">Carregando mapa comunitário...</span></div></div></div>
-<section class="results"><div class="section-head"><h2>📍 Encontrar no mapa</h2><span id="resultCount" class="mini">Aguardando dados...</span></div><div class="cards" id="resultCards"></div><p class="mini" id="resultMore"></p></section>
-<section><div class="section-head"><h2>🔥 Guias da Caverna</h2><a href="macetes.html" class="btn outline">Ver todos os macetes →</a></div><div class="guide-grid">
+<section id="guias-da-caverna" class="featured-guides"><div class="section-head"><h2>🔥 Guias da Caverna</h2><a href="macetes.html" class="btn outline">Ver todos os macetes →</a></div><div class="guide-grid">
 <a class="guide" href="macetes.html#dinheiro"><b>💰 Glitch das bolsas</b><small>Uma visita ao galpão e cuidados na venda</small></a>
 <a class="guide" href="macetes.html#estamina"><b>🚽 Estamina permanente</b><small>QR Code e missão The Final Flush</small></a>
 <a class="guide" href="macetes.html#sata"><b>😈 Circles of Hell</b><small>Ritual secreto e recompensa especial</small></a>
 <a class="guide" href="macetes.html#codigos"><b>🎮 Códigos de GTA VI</b><small>Cheats documentados e requisitos</small></a>
 </div></section>
+<section class="results"><div class="section-head"><h2>📍 Encontrar no mapa</h2><span id="resultCount" class="mini">Aguardando dados...</span></div><div class="cards" id="resultCards"></div><p class="mini" id="resultMore"></p></section>
+
 <footer>🌴 Atlas independente de fãs • Não afiliado à Rockstar Games ou Take-Two. Dados, categorias e tiles: <a href="https://github.com/fbritoferreira/gta6" target="_blank" rel="noopener">Open GTA 6 Map</a> (CC BY 4.0, por fbritoferreira e colaboradores). O mapa é comunitário e pode conter lacunas ou alterações. Motor do mapa: <a href="https://leafletjs.com/" target="_blank" rel="noopener">Leaflet</a>. <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener">Licença</a>. Atualizado pelo Atlas de Leonida.</footer>
 </main>
 <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script><script src="https://unpkg.com/leaflet.markercluster@1.5.3/dist/leaflet.markercluster.js"></script>
@@ -43,29 +45,107 @@ footer{border-top:1px solid #353652;padding:20px 0 10px;color:#a4afc6;font-size:
 "use strict";
 var BASE="https://fbritoferreira.github.io/gta6";
 var groupNames={Collectibles:"Colecionáveis",Activities:"Atividades",Crime:"Crime",Places:"Lugares",Other:"Outros"};
-var names={flamingo:"Flamingos",card:"Cartas colecionáveis",waink:"QR Codes e WAiNK",magazine:"Revistas e livros",meditation:"Meditação",underwater:"Descobertas subaquáticas",hoop:"Cestas de basquete",stunt:"Saltos de acrobacia",race:"Corridas",gang:"Operações de gangues",bank:"Bancos e cofres",safehouse:"Esconderijos",food:"Comida e bebida",transport:"Transportes",store:"Lojas",shop:"Lojas",fence:"Receptadores"};
+var names={
+flamingo:"Flamingos de cocaína",card:"Cartas colecionáveis",waink:"Leituras de QR Code WAiNK",magazine:"Revistas, livros e quadrinhos",meditation:"Pontos de meditação",underwater:"Descobertas subaquáticas",
+kenton:"Conjuntos Kenton",playlist:"Playlists exclusivas",hoop:"Cestas de basquete",bret:"Alvos do Bret",stunt:"Saltos e acrobacias",race:"Corridas",drone:"Provas de tempo com drones",range:"Estandes de tiro",arcade:"Videogames, sinuca e minigolfe",
+gang:"Operações de gangues",bank:"Bancos e cofres",smash:"Roubos rápidos",store:"Lojas para assaltar",fence:"Receptadores e oficinas Pay 'n' Spray",
+other:"Outros",package:"Pacotes escondidos",meteorite:"Meteoritos",treasure:"Tesouros",bottle:"Mensagens em garrafas",bookswap:"Troca de livros",mural:"Murais 1010",streetart:"Arte de rua de Ahol",
+vehicle:"Veículos especiais",bridge:"Passagens sob pontes",knife:"Voos rasantes",basejump:"Saltos BASE e paraquedismo",fishing:"Pontos de pesca",hunting:"Caça",event:"Eventos aleatórios",
+safe:"Cofres",towatm:"Caixas eletrônicos rebocáveis",payday:"Empréstimos",weapon:"Armas para coletar",safehouse:"Esconderijos",shop:"Lojas e serviços",food:"Restaurantes, bares e clubes",hotel:"Hotéis",
+transport:"Transporte",civic:"Polícia, hospitais e governo",leisure:"Lazer e esportes",nature:"Áreas naturais",building:"Construções e pontos de referência"};
 var source=[],categories=[],found=new Set(),selectedKind="",selectedGroup="",search="",pending=false,theme="night",markers=new Map(),map,layer;
 var qs=function(id){return document.getElementById(id)};
 var escapeHTML=function(s){return String(s||"").replace(/[&<>"']/g,function(c){return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]})};
 var norm=function(s){return String(s||"").normalize("NFD").replace(/[\u0300-\u036f]/g,"").toLowerCase()};
+var properPlaces={
+"Jason's House":"Casa do Jason","Lucia's House":"Casa da Lucia","Starlet Motel":"Motel Starlet",
+"Vice Beach Police Department":"Departamento de Polícia de Vice Beach",
+"Ambrosia Police Department":"Departamento de Polícia de Ambrosia",
+"City of Vice Fire Rescue Station":"Bombeiros e Resgate de Vice City",
+"Leaf Links Golf Club":"Clube de Golfe Leaf Links",
+"Electric Fang Tattoo":"Estúdio de Tatuagem Electric Fang",
+"Sara's Unisex Salon":"Salão Unissex da Sara",
+"Hoodwinks Bar":"Bar Hoodwinks",
+"Bayside Apartments, 201":"Apartamentos Bayside, 201"
+};
+function translatePlace(place){
+ var name=String(place||"Leonida");if(properPlaces[name])return properPlaces[name];
+ var patterns=[
+ [/^(.+?) Police Department$/i,"Departamento de Polícia de $1"],
+ [/^(.+?) Police Station$/i,"Delegacia de Polícia de $1"],
+ [/^(.+?) Sheriff's Office$/i,"Gabinete do Xerife de $1"],
+ [/^(.+?) Fire Rescue Station$/i,"Bombeiros e Resgate de $1"],
+ [/^(.+?) Fire Station$/i,"Quartel dos Bombeiros de $1"],
+ [/^(.+?) Medical Center$/i,"Centro Médico de $1"],
+ [/^(.+?) General Hospital$/i,"Hospital Geral de $1"],
+ [/^(.+?) Golf Club$/i,"Clube de Golfe $1"],
+ [/^(.+?) Apartments$/i,"Apartamentos $1"],
+ [/^(.+?) Apartment$/i,"Apartamento $1"],
+ [/^(.+?) Tattoo Parlor$/i,"Estúdio de Tatuagem $1"],
+ [/^(.+?) Parking Garage$/i,"Garagem de Estacionamento $1"],
+ [/^(.+?) Parking Lot$/i,"Estacionamento $1"],
+ [/^(.+?) Gas Station$/i,"Posto de Combustível $1"],
+ [/^(.+?) Shooting Range$/i,"Estande de Tiro $1"],
+ [/^(.+?) Hospital$/i,"Hospital $1"],
+ [/^(.+?) Nightclub$/i,"Boate $1"],
+ [/^(.+?) Restaurant$/i,"Restaurante $1"],
+ [/^(.+?) Bar$/i,"Bar $1"],
+ [/^(.+?) Hotel$/i,"Hotel $1"],
+ [/^(.+?) Motel$/i,"Motel $1"],
+ [/^(.+?) Bridge$/i,"Ponte $1"],
+ [/^(.+?) Pier$/i,"Píer $1"],
+ [/^(.+?) Marina$/i,"Marina $1"],
+ [/^(.+?) County$/i,"Condado de $1"],
+ [/^(.+?) District$/i,"Distrito de $1"],
+ [/^(.+?) Safehouse$/i,"Esconderijo $1"],
+ [/^(.+?) Garage$/i,"Garagem $1"],
+ [/^(.+?) Bank$/i,"Banco $1"],
+ [/^(.+?) Church$/i,"Igreja $1"],
+ [/^(.+?) Park$/i,"Parque $1"],
+ [/^(.+?) Store$/i,"Loja $1"],
+ [/^(.+?) Warehouse$/i,"Galpão $1"],
+ [/^(.+?) Fishing Spot$/i,"Ponto de Pesca $1"],
+ [/^(.+?) Stunt Jump$/i,"Salto Acrobático $1"],
+ [/^(.+?) Basketball Hoop$/i,"Cesta de Basquete $1"],
+ [/^(.+?) Subway Station$/i,"Estação de Metrô $1"],
+ [/^(.+?) Bus Station$/i,"Terminal de Ônibus $1"],
+ [/^(.+?) Train Station$/i,"Estação de Trem $1"],
+ [/^(.+?) Airport$/i,"Aeroporto $1"],
+ [/^North (.+)$/i,"Norte de $1"],[/^South (.+)$/i,"Sul de $1"],
+ [/^East (.+)$/i,"Leste de $1"],[/^West (.+)$/i,"Oeste de $1"],
+ [/^Central (.+)$/i,"Centro de $1"]
+ ];
+ for(var i=0;i<patterns.length;i++)if(patterns[i][0].test(name))return name.replace(patterns[i][0],patterns[i][1]);
+ var generic={
+ "Stunt Jump":"Salto acrobático","Shooting Range":"Estande de tiro","Hidden Package":"Pacote escondido",
+ "Collectible Card":"Carta colecionável","Basketball Hoop":"Cesta de basquete","Treasure":"Tesouro",
+ "Fishing Spot":"Ponto de pesca","Random Event":"Evento aleatório","Under the Bridge":"Sob a ponte",
+ "Knife Flight":"Voo rasante","Payday Loan":"Empréstimo","Bank Vault":"Cofre bancário",
+ "Safes":"Cofres","Drug Deal":"Venda de drogas","Police Station":"Delegacia de polícia",
+ "Fire Station":"Quartel dos bombeiros"
+ };
+ for(var k in generic)if(name===k||name.indexOf(k+" #")===0||name.indexOf(k+" ")===0){return generic[k]+name.slice(k.length)}
+ return name;
+}
+
 try{found=new Set(JSON.parse(localStorage.getItem("atlas-torresmo-found-v1")||"[]"))}catch(e){found=new Set()}
 function save(){try{localStorage.setItem("atlas-torresmo-found-v1",JSON.stringify(Array.from(found)))}catch(e){}}
 function catName(k){return names[k.key]||k.name}
 function setStatus(s){qs("mapStatus").textContent=s}
 function tileLayer(){return L.tileLayer(BASE+"/tiles/"+theme+"/{z}/{z},{y},{x}.webp",{tileSize:256,maxNativeZoom:5,minZoom:0,maxZoom:7,noWrap:true,attribution:'© <a href="https://github.com/fbritoferreira/gta6" target="_blank">Open GTA 6 Map</a>'})}
 function initMap(){map=L.map("map",{crs:L.CRS.Simple,minZoom:0,maxZoom:7,zoomControl:true,attributionControl:true,preferCanvas:true});layer=tileLayer().addTo(map);map.fitBounds([[-800,160],[-160,832]],{padding:[20,20]});map.setMaxBounds([[-930,30],[-30,962]]);map.on("popupopen",function(e){var b=e.popup.getElement().querySelector("[data-mark]");if(b)b.addEventListener("click",function(){toggle(b.getAttribute("data-mark"))})})}
-function filterItems(){return source.filter(function(it){if(selectedGroup&&it.group!==selectedGroup)return false;if(selectedKind&&it.kind!==selectedKind)return false;if(pending&&found.has(it.id))return false;return !search||norm(it.name+" "+(it.area||"")+" "+(it.district||"")+" "+catName(it.cat)).includes(search)})}
+function filterItems(){return source.filter(function(it){if(selectedGroup&&it.group!==selectedGroup)return false;if(selectedKind&&it.kind!==selectedKind)return false;if(pending&&found.has(it.id))return false;return !search||norm(it.name+" "+translatePlace(it.name)+" "+(it.area||"")+" "+translatePlace(it.area||"")+" "+(it.district||"")+" "+translatePlace(it.district||"")+" "+catName(it.cat)).includes(search)})}
 function markerIcon(it){return L.divIcon({className:"",html:'<span class="mk'+(found.has(it.id)?" found":"")+'" style="--marker:'+escapeHTML(it.cat.colour||"#b64de1")+'">'+escapeHTML(it.cat.icon||"📍")+"</span>",iconSize:[27,27],iconAnchor:[13,26]})}
 function popupHTML(it){var done=found.has(it.id),img="";if(it.screenshot&&/^screenshots\/[A-Za-z0-9_-]+\.webp$/.test(it.screenshot)){img='<img loading="lazy" alt="Imagem da descoberta" src="'+BASE+"/"+it.screenshot+'">'}
-return '<div class="pop"><span class="mini">'+escapeHTML(catName(it.cat))+' • '+escapeHTML(it.district||it.area||"Leonida")+'</span><h3>'+escapeHTML(it.name||"Localização")+'</h3>'+img+'<p>'+escapeHTML(it.description||"Ponto indicado no mapa comunitário. Confira os detalhes no jogo.")+'</p><button class="btn" data-mark="'+escapeHTML(it.id)+'">'+(done?"✓ Marcar como não encontrado":"○ Marcar como encontrado")+'</button></div>'}
+return '<div class="pop"><span class="mini">'+escapeHTML(catName(it.cat))+' • '+escapeHTML(translatePlace(it.district||it.area||"Leonida"))+'</span><h3>'+escapeHTML(translatePlace(it.name||"Localização"))+'</h3>'+img+'<p>'+escapeHTML(it.description||"Ponto indicado no mapa comunitário. Confira os detalhes no jogo.")+'</p><button class="btn" data-mark="'+escapeHTML(it.id)+'">'+(done?"✓ Marcar como não encontrado":"○ Marcar como encontrado")+'</button></div>'}
 function toggle(id){if(found.has(id))found.delete(id);else found.add(id);save();render()}
 function render(){
 var items=filterItems(),allKinds=new Map(categories.map(function(k){return[k.key,k]}));qs("totalPoints").textContent=source.length.toLocaleString("pt-BR");qs("foundPoints").textContent=source.filter(function(it){return found.has(it.id)}).length.toLocaleString("pt-BR");
 var pct=source.length?Math.round(100*source.filter(function(it){return found.has(it.id)}).length/source.length):0;qs("progressBar").style.width=pct+"%";qs("progressText").textContent=pct+"% concluído • progresso salvo no dispositivo";
 qs("resultCount").textContent=items.length.toLocaleString("pt-BR")+" pontos correspondentes";qs("resultMore").textContent=items.length>48?"Exibindo os primeiros 48 resultados. Refine a busca para encontrar um local específico.":"";
-var cards=qs("resultCards");cards.textContent="";items.slice(0,48).forEach(function(it){var box=document.createElement("article");box.className="card";box.innerHTML='<span class="tiny">'+escapeHTML(it.cat.icon||"📍")+' '+escapeHTML(catName(it.cat))+'</span><h3>'+escapeHTML(it.name||"Localização")+'</h3><p>'+escapeHTML(it.district||it.area||"Leonida")+'</p>';var b=document.createElement("button");b.className="btn outline";b.textContent=(found.has(it.id)?"✓ Encontrado":"📍 Ver no mapa");b.onclick=function(){focusItem(it.id)};box.appendChild(b);cards.appendChild(box)});
+var cards=qs("resultCards");cards.textContent="";items.slice(0,48).forEach(function(it){var box=document.createElement("article");box.className="card";box.innerHTML='<span class="tiny">'+escapeHTML(it.cat.icon||"📍")+' '+escapeHTML(catName(it.cat))+'</span><h3>'+escapeHTML(translatePlace(it.name||"Localização"))+'</h3><p>'+escapeHTML(translatePlace(it.district||it.area||"Leonida"))+'</p>';var b=document.createElement("button");b.className="btn outline";b.textContent=(found.has(it.id)?"✓ Encontrado":"📍 Ver no mapa");b.onclick=function(){focusItem(it.id)};box.appendChild(b);cards.appendChild(box)});
 if(!items.length)cards.innerHTML='<div class="card"><h3>Nenhum ponto encontrado</h3><p>Tente outra busca ou limpe os filtros.</p></div>';
-if(window.L&&map){if(map.clusterLayer)map.removeLayer(map.clusterLayer);markers.clear();var cg=window.L.markerClusterGroup?L.markerClusterGroup({maxClusterRadius:43,chunkedLoading:true,showCoverageOnHover:false}):L.layerGroup();var limit=window.L.markerClusterGroup?items.length:Math.min(600,items.length);items.slice(0,limit).forEach(function(it){var mk=L.marker([-it.y,it.x],{icon:markerIcon(it),title:it.name||"Localização"}).bindPopup(popupHTML(it),{maxWidth:270});cg.addLayer(mk);markers.set(it.id,mk)});cg.addTo(map);map.clusterLayer=cg;setStatus(items.length.toLocaleString("pt-BR")+" pontos filtrados • "+(theme==="night"?"visão noturna":"visão diurna"))}
+if(window.L&&map){if(map.clusterLayer)map.removeLayer(map.clusterLayer);markers.clear();var cg=window.L.markerClusterGroup?L.markerClusterGroup({maxClusterRadius:43,chunkedLoading:true,showCoverageOnHover:false}):L.layerGroup();var limit=window.L.markerClusterGroup?items.length:Math.min(600,items.length);items.slice(0,limit).forEach(function(it){var mk=L.marker([-it.y,it.x],{icon:markerIcon(it),title:translatePlace(it.name||"Localização")}).bindPopup(popupHTML(it),{maxWidth:270});cg.addLayer(mk);markers.set(it.id,mk)});cg.addTo(map);map.clusterLayer=cg;setStatus(items.length.toLocaleString("pt-BR")+" pontos filtrados • "+(theme==="night"?"visão noturna":"visão diurna"))}
 }
 function focusItem(id){var it=source.find(function(x){return x.id===id});if(!it)return;selectedKind="";selectedGroup="";pending=false;search="";qs("search").value="";qs("group").value="";qs("onlyPending").setAttribute("aria-pressed","false");render();map.setView([-it.y,it.x],Math.max(map.getZoom(),4),{animate:true});var mk=markers.get(id);if(!mk)return;if(map.clusterLayer&&map.clusterLayer.zoomToShowLayer)map.clusterLayer.zoomToShowLayer(mk,function(){mk.openPopup()});else mk.openPopup();window.scrollTo({top:150,behavior:"smooth"})}
 function renderCats(){var box=qs("categories");box.textContent="";categories.filter(function(k){return source.some(function(it){return it.kind===k.key})}).forEach(function(k){var b=document.createElement("button");b.className="cat"+(selectedKind===k.key?" active":"");b.innerHTML='<span>'+escapeHTML(k.icon||"📍")+' '+escapeHTML(catName(k))+'</span><span class="mini">'+source.filter(function(it){return it.kind===k.key}).length+'</span>';b.onclick=function(){selectedKind=selectedKind===k.key?"":k.key;renderCats();render()};box.appendChild(b)})}
